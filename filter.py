@@ -16,6 +16,7 @@ OUT_DIR = "public"
 OUT_FILE = os.path.join(OUT_DIR, "feed.xml")
 CHANNEL_TITLE = "Мой подкаст"
 CHANNEL_DESCRIPTION = "Мой подкаст"
+CHANNEL_LINK = "https://ed66eho.github.io/podcast-feed/"
 
 
 def norm(text):
@@ -127,6 +128,9 @@ def main():
     new_head = re.sub(r"<description>.*?</description>",
                       "<description>" + html.escape(CHANNEL_DESCRIPTION) + "</description>",
                       new_head, count=1, flags=re.S)
+    new_head = re.sub(r"<link>.*?</link>", "<link>" + CHANNEL_LINK + "</link>",
+                      new_head, count=1, flags=re.S)
+    new_head = re.sub(r"<atom:link\b[^>]*?(/>|>.*?</atom:link>)\s*", "", new_head, flags=re.S)
     new_head = re.sub(r"<image>.*?</image>\s*", "", new_head, flags=re.S)
     new_head = re.sub(r"<(itunes:image|media:thumbnail)\b[^>]*?(/>|>.*?</\1>)\s*", "", new_head, flags=re.S)
     result = new_head + result[len(head):]
